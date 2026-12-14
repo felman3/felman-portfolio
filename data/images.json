@@ -1,0 +1,151 @@
+{
+ "doon-home": {
+  "w": 1190,
+  "h": 744,
+  "src": {
+   "800": "img/doon-home-800.webp",
+   "1190": "img/doon-home-1190.webp"
+  }
+ },
+ "doon-provinces": {
+  "w": 1090,
+  "h": 594,
+  "src": {
+   "800": "img/doon-provinces-800.webp",
+   "1090": "img/doon-provinces-1090.webp"
+  }
+ },
+ "doon-recommend": {
+  "w": 1440,
+  "h": 900,
+  "src": {
+   "800": "img/doon-recommend-800.webp",
+   "1440": "img/doon-recommend-1440.webp"
+  }
+ },
+ "doon-itinerary": {
+  "w": 1280,
+  "h": 800,
+  "src": {
+   "800": "img/doon-itinerary-800.webp",
+   "1280": "img/doon-itinerary-1280.webp"
+  }
+ },
+ "doon-assistant": {
+  "w": 1080,
+  "h": 418,
+  "src": {
+   "800": "img/doon-assistant-800.webp",
+   "1080": "img/doon-assistant-1080.webp"
+  }
+ },
+ "doon-listing": {
+  "w": 1280,
+  "h": 800,
+  "src": {
+   "800": "img/doon-listing-800.webp",
+   "1280": "img/doon-listing-1280.webp"
+  }
+ },
+ "doon-approvals": {
+  "w": 1280,
+  "h": 800,
+  "src": {
+   "800": "img/doon-approvals-800.webp",
+   "1280": "img/doon-approvals-1280.webp"
+  }
+ },
+ "doon-insights": {
+  "w": 853,
+  "h": 533,
+  "src": {
+   "853": "img/doon-insights-853.webp"
+  }
+ },
+ "doon-m-home": {
+  "w": 390,
+  "h": 572,
+  "src": {
+   "390": "img/doon-m-home-390.webp"
+  }
+ },
+ "doon-m-dash": {
+  "w": 390,
+  "h": 844,
+  "src": {
+   "390": "img/doon-m-dash-390.webp"
+  }
+ },
+ "lr-dashboard": {
+  "w": 1440,
+  "h": 900,
+  "src": {
+   "800": "img/lr-dashboard-800.webp",
+   "1440": "img/lr-dashboard-1440.webp"
+  }
+ },
+ "lr-forecast": {
+  "w": 1440,
+  "h": 900,
+  "src": {
+   "800": "img/lr-forecast-800.webp",
+   "1440": "img/lr-forecast-1440.webp"
+  }
+ },
+ "lr-environment": {
+  "w": 1306,
+  "h": 816,
+  "src": {
+   "800": "img/lr-environment-800.webp",
+   "1306": "img/lr-environment-1306.webp"
+  }
+ },
+ "lr-eggs": {
+  "w": 1440,
+  "h": 900,
+  "src": {
+   "800": "img/lr-eggs-800.webp",
+   "1440": "img/lr-eggs-1440.webp"
+  }
+ },
+ "lr-feeds": {
+  "w": 1400,
+  "h": 875,
+  "src": {
+   "800": "img/lr-feeds-800.webp",
+   "1400": "img/lr-feeds-1400.webp"
+  }
+ },
+ "lr-reports": {
+  "w": 1240,
+  "h": 775,
+  "src": {
+   "800": "img/lr-reports-800.webp",
+   "1240": "img/lr-reports-1240.webp"
+  }
+ },
+ "lr-hardware": {
+  "w": 1440,
+  "h": 900,
+  "src": {
+   "800": "img/lr-hardware-800.webp",
+   "1440": "img/lr-hardware-1440.webp"
+  }
+ },
+ "lr-cages": {
+  "w": 1440,
+  "h": 900,
+  "src": {
+   "800": "img/lr-cages-800.webp",
+   "1440": "img/lr-cages-1440.webp"
+  }
+ },
+ "lr-fig23": {
+  "w": 1500,
+  "h": 750,
+  "src": {
+   "800": "img/lr-fig23-800.webp",
+   "1500": "img/lr-fig23-1500.webp"
+  }
+ }
+}
