@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Felman Eleponga — Backend & Database Developer, IT Student</title>
-<meta name="description" content="Felman Eleponga is an IT student majoring in Business Analytics at Batangas State University who builds backends and databases. He designed Doon's 26-table MySQL database and built the live platform on Laravel 12 and React. Available for a 500-hour OJT internship from January 2027.">
+<meta name="description" content="Felman Eleponga is an IT student majoring in Business Analytics at Batangas State University who builds backends and databases. He designed Doon's 26-table MySQL database and built the live platform on Laravel 12 and React. Available for a 500-hour OJT internship from February 2027.">
 <meta name="author" content="Felman Eleponga">
 <meta name="theme-color" content="#070A12">
 <meta name="color-scheme" content="dark">
@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset.css }}">
-<script>document.documentElement.classList.replace("no-js","js")</script>
+<script>var d=document.documentElement;d.classList.replace("no-js","js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("intro")</script>
 <script type="application/ld+json">{{ ld_json | safe }}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -65,27 +65,27 @@
 <section class="hero" id="hero" aria-labelledby="hero-name">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker">Backend &amp; database development</p>
-      <h1 id="hero-name"><span>Felman</span><span>Eleponga</span></h1>
-      <p class="hero-statement">I build the parts of software you don’t see: <em>the database, the API</em> and the logic in between.</p>
-      <p class="hero-lede">IT student majoring in Business Analytics at Batangas State University. I designed Doon’s 26-table MySQL database and built the live tourism platform around it, first in plain PHP and now on Laravel 12 and React.</p>
-      <p class="hero-status"><b>Available for a 500-hour OJT from January 2027</b><span>Based in Lian, Batangas · open to Metro Manila</span></p>
-      <div class="hero-cta">
+      <p class="kicker" data-intro>Backend &amp; database development</p>
+      <h1 id="hero-name" data-intro data-split="chars"><span>Felman</span><span>Eleponga</span></h1>
+      <p class="hero-statement" data-intro data-split="words">I build the parts of software you don’t see: <em>the database, the API</em> and the logic in between.</p>
+      <p class="hero-lede" data-intro>IT student majoring in Business Analytics at Batangas State University. I designed Doon’s 26-table MySQL database and built the live tourism platform around it, first in plain PHP and now on Laravel 12 and React.</p>
+      <p class="hero-status" data-intro><b>Available for a 500-hour OJT from February 2027</b><span>Based in Lian, Batangas · open to Metro Manila</span></p>
+      <div class="hero-cta" data-intro>
         <a class="btn btn--primary" href="#work">View projects<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10m0 0l-4-4m4 4l4-4"/></svg></a>
         <a class="btn" href="/Felman-Eleponga-Resume.pdf" download>Download résumé<span class="vh"> (PDF)</span></a>
         <a class="btn" href="https://github.com/felman3" target="_blank" rel="noopener">GitHub<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="vh"> (opens in a new tab)</span></a>
       </div>
-      <a class="hero-note" href="#credentials"><i>New</i><span>Passed the PhilNITS IT Passport exam, October 2026</span></a>
+      <a class="hero-note" href="#credentials" data-intro><i>New</i><span>Passed the PhilNITS IT Passport exam, October 2026</span></a>
     </div>
-    <figure class="hero-fig" data-reveal style="--d:250">
+    <figure class="hero-fig" data-intro>
       <div class="hero-obj" id="hero-obj">
-        <img src="/assets/img/hero-index-1100.webp" srcset="/assets/img/hero-index-700.webp 700w, /assets/img/hero-index-1100.webp 1100w" sizes="(max-width: 980px) 520px, 42vw" width="1100" height="1100" alt="A B-tree index rendered as a glass block on a machined aluminium base: one root node, three inner nodes and nine leaves on frosted layers." fetchpriority="high">
+        <img src="/assets/img/hero-schema-1400.webp" srcset="/assets/img/hero-schema-760.webp 760w, /assets/img/hero-schema-1400.webp 1400w" sizes="(max-width: 980px) 92vw, 54vw" width="1400" height="1400" alt="Doon's database drawn in 3D: 26 tables as metal slabs joined by 35 foreign keys, with the three hub tables, users, provinces and destinations, larger at the centre." fetchpriority="high">
       </div>
-      <figcaption class="fig-cap"><b>Fig. 0</b> — A B-tree index, the structure a MySQL index uses to find one row without reading the whole table: root, inner node, leaf. <span class="hint-live">Hover to run a lookup.</span></figcaption>
+      <figcaption class="fig-cap"><b>Fig. 0</b> — Doon’s database: 26 tables, 35 foreign keys, three hubs. Each slab is a real table, sized by its columns; the lights travel along foreign keys the way a join reads them. <span class="hint-live">Hover a table to light its keys; select it to open it in the ER diagram.</span></figcaption>
     </figure>
   </div>
   <div class="wrap">
-    <dl class="facts" data-reveal style="--d:200">
+    <dl class="facts" data-intro>
       <div><dt>Tables in Doon’s schema, which I designed, with 35 foreign keys</dt><dd>26</dd></div>
       <div><dt>Tables in LayRate’s MySQL database, which I helped build in a team of three</dt><dd>37</dd></div>
       <div><dt>Forecast error (MAPE) on a 32-day holdout, a LayRate team result</dt><dd>4.33%</dd></div>
@@ -146,11 +146,22 @@
       <h2 id="work-title" data-reveal>Three projects, <em>three roles.</em></h2>
       <p data-reveal style="--d:120">One platform I built on my own, one capstone where I worked on the database in a team of three, and one platform I contributed to. Each case study shows what the system does, how it works underneath, and what my part was.</p>
     </div>
-    <ol class="work-index" role="list" data-reveal>
-      <li><a href="#doon"><i>01</i><b>Doon</b><span>Built alone · live platform</span></a></li>
-      <li><a href="#layrate"><i>02</i><b>LayRate</b><span>Team capstone · database</span></a></li>
-      <li><a href="#riders"><i>03</i><b>Riders’ Choice</b><span>Contributor · loyalty platform</span></a></li>
-    </ol>
+    <div class="reel" data-reel>
+      <ol class="reel-track" role="list">
+        <li class="reel-card"><a href="#doon">
+          <span class="reel-media"><img src="/assets/img/doon-home-800.webp" srcset="/assets/img/doon-home-800.webp 800w, /assets/img/doon-home-1190.webp 1190w" sizes="(max-width: 980px) 92vw, 52vw" width="1190" height="744" alt="" loading="lazy"></span>
+          <span class="reel-meta"><i>01</i><b>Doon</b><span>Built alone · live platform</span><small>Laravel 12 · React 19 · MySQL · 26 tables, 35 foreign keys</small></span>
+        </a></li>
+        <li class="reel-card"><a href="#layrate">
+          <span class="reel-media"><img src="/assets/img/lr-dashboard-800.webp" srcset="/assets/img/lr-dashboard-800.webp 800w, /assets/img/lr-dashboard-1440.webp 1440w" sizes="(max-width: 980px) 92vw, 52vw" width="1440" height="900" alt="" loading="lazy"></span>
+          <span class="reel-meta"><i>02</i><b>LayRate</b><span>Team capstone · database</span><small>Raspberry Pi 5 · Laravel 12 · MySQL · XGBoost and SARIMA</small></span>
+        </a></li>
+        <li class="reel-card"><a href="#riders">
+          <span class="reel-media reel-media--tiers" aria-hidden="true"><span class="tiers">{% for t in tiers %}<span style="--k:{{ loop.index }}"><i></i>{{ t.name | title }}</span>{% endfor %}</span><code>points_ledger → AFTER INSERT → tier</code></span>
+          <span class="reel-meta"><i>03</i><b>Riders’ Choice</b><span>Contributor · loyalty platform</span><small>MySQL · 23 tables · 5 triggers keep points and tiers in sync</small></span>
+        </a></li>
+      </ol>
+    </div>
 
     <!-- ============ DOON ============ -->
     <article class="case" id="doon" aria-labelledby="doon-title">
@@ -614,6 +625,17 @@
       <h2 id="skills-title" data-reveal>What I work with, <em>and the proof.</em></h2>
       <p data-reveal style="--d:120">No percentage bars. Each skill says how I’ve used it and links to the evidence on this page. Select one to see where it shows up.</p>
     </div>
+    <div class="roles" data-roles>
+      <p id="roles-label">Hiring for a role? Show what fits:</p>
+      <div class="roles-btns" role="group" aria-labelledby="roles-label">
+        <button type="button" aria-pressed="true" data-role="all">Everything</button>
+        <button type="button" aria-pressed="false" data-role="backend">Backend intern</button>
+        <button type="button" aria-pressed="false" data-role="data-eng">Database / data engineering</button>
+        <button type="button" aria-pressed="false" data-role="analyst">Data or business analyst</button>
+        <button type="button" aria-pressed="false" data-role="web">Web / full-stack</button>
+      </div>
+      <p class="roles-out" aria-live="polite" data-roles-out></p>
+    </div>
     <div class="skills">
       <div>
         <div class="sk-groups">
@@ -676,7 +698,7 @@
         <div><dt>School</dt><dd>Batangas State University, The National Engineering University, ARASOF-Nasugbu Campus</dd></div>
         <div><dt>Years</dt><dd>2023 to 2027</dd></div>
         <div><dt>Capstone</dt><dd><a href="#layrate">LayRate</a>, egg-production monitoring and forecasting</dd></div>
-        <div><dt>OJT</dt><dd>500 hours, from January 2027</dd></div>
+        <div><dt>OJT</dt><dd>500 hours, from February 2027</dd></div>
         <div><dt>Based in</dt><dd>Lian, Batangas, Philippines</dd></div>
       </dl>
     </div>
@@ -715,7 +737,7 @@
     <h2 id="contact-title" data-reveal>Open to internship <em>opportunities.</em></h2>
     <div class="contact-grid">
       <div>
-        <p data-reveal>I’m looking for a 500-hour OJT starting January 2027, in backend development, databases or data. I’ll bring the same habits you’ve seen here: a clear data model, honest numbers, and code I can explain. Email is the fastest way to reach me.</p>
+        <p data-reveal>I’m looking for a 500-hour OJT starting February 2027, in backend development, databases or data. I’ll bring the same habits you’ve seen here: a clear data model, honest numbers, and code I can explain. Email is the fastest way to reach me.</p>
         <div class="mail" data-reveal><a href="mailto:felmaneleponga0030@gmail.com">felmaneleponga0030@gmail.com</a><button class="copy" type="button" data-copy="felmaneleponga0030@gmail.com"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="5" width="8.5" height="8.5" rx="1"/><path d="M10.5 5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1H5"/></svg>Copy email</button></div>
         <div class="contact-links" data-reveal>
           <a class="btn btn--primary" href="mailto:felmaneleponga0030@gmail.com?subject=Internship%20opportunity">Send an email</a>
@@ -727,7 +749,7 @@
       <dl class="avail" data-reveal style="--d:120">
         <div><dt>Looking for</dt><dd>OJT internship: backend, databases or data</dd></div>
         <div><dt>Hours</dt><dd>500, school-required</dd></div>
-        <div><dt>Start</dt><dd>January 2027</dd></div>
+        <div><dt>Start</dt><dd>February 2027</dd></div>
         <div><dt>Location</dt><dd>Based in Lian, Batangas · open to Metro Manila</dd></div>
         <div><dt>School</dt><dd>Batangas State University, ARASOF-Nasugbu</dd></div>
       </dl>

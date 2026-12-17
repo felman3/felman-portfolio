@@ -194,11 +194,57 @@ lazy("[data-chart]", () => import("./charts.js"));
 lazy("[data-riders]", () => import("./riders.js"));
 lazy("#gh", () => import("./github.js"));
 
-/* ---------- the hero's 3D index: desktop with a fine pointer only; the rendered poster covers everything else ---------- */
+/* ---------- the hero's 3D schema: any screen with WebGL 2, unless the visitor saves data; the poster covers the rest ---------- */
 const host = $("#hero-obj");
 const canGL = () => { try { const c = document.createElement("canvas"); return !!c.getContext("webgl2"); } catch { return false; } };
-if (host && matchMedia("(min-width: 981px) and (pointer: fine)").matches && !reduced() && !navigator.connection?.saveData && canGL()) {
-  const start = () => import("./hero3d.js").then((m) => m.mount(host)).catch((err) => console.warn("3D view unavailable", err));
+const pickTable = (name) => {
+  const erd = $('.erd[data-erd="doon"]'), sec = $("#doon-db"); if (!erd || !sec) return;
+  sec.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+  const go = () => erd.dispatchEvent(new CustomEvent("erd:select", { detail: name }));
+  if (erd.dataset.ready) setTimeout(go, reduced() ? 0 : 700); else erd.addEventListener("erd:ready", () => setTimeout(go, 200), { once: true });
+};
+if (host && !navigator.connection?.saveData && canGL()) {
+  const start = () => import("./schema3d.js").then((m) => {
+    const api = m.mount(host, { onPick: pickTable });
+    if (api) { host._s3 = api; host.dispatchEvent(new Event("s3:ready")); }
+  }).catch((err) => console.warn("3D view unavailable", err));
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
-  if (document.readyState === "complete") idle(start, { timeout: 2500 }); else addEventListener("load", () => idle(start, { timeout: 2500 }), { once: true });
+  if (document.readyState === "complete") idle(start, { timeout: 1800 }); else addEventListener("load", () => idle(start, { timeout: 1800 }), { once: true });
 }
+
+/* ---------- "hiring for a role?": dims the skills that don't fit and points to the most relevant project ---------- */
+const ROLES = {
+  all: null,
+  backend: { sk: ["php", "laravel", "api", "security", "mysql", "sql", "dbdesign", "git", "python"], say: "a backend internship", go: ["#doon-architecture", "Doon’s request paths"] },
+  "data-eng": { sk: ["mysql", "mariadb", "dbdesign", "sql", "python", "analysis", "git"], say: "database or data engineering work", go: ["#doon-db", "Doon’s 26-table schema"] },
+  analyst: { sk: ["sql", "mysql", "analysis", "viz", "forecast", "ba", "excel", "python"], say: "a data or business analyst internship", go: ["#layrate-data", "LayRate’s production data"] },
+  web: { sk: ["php", "laravel", "api", "js", "react", "ts", "html", "css", "mysql", "git", "vercel", "hostinger"], say: "web or full-stack work", go: ["#doon-screens", "Doon’s three portals"] },
+};
+const roleBtns = $$("[data-role]"), roleOut = $("[data-roles-out]");
+roleBtns.forEach((b) => b.addEventListener("click", () => {
+  const r = ROLES[b.dataset.role];
+  roleBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  skBtns.forEach((k) => k.classList.toggle("is-dim", !!r && !r.sk.includes(k.dataset.sk)));
+  $$(".sk-group").forEach((g) => g.classList.toggle("is-dim", !!r && !$$(".sk", g).some((k) => r.sk.includes(k.dataset.sk))));
+  roleOut.innerHTML = r ? `${r.sk.length} skills fit ${r.say}. Best place to start: <a href="${r.go[0]}">${r.go[1]}</a>.` : "";
+}));
+
+/* ---------- a copy button on every code block ---------- */
+$$("pre").forEach((pre) => {
+  const box = document.createElement("div"); box.className = "pre-box";
+  pre.parentNode.insertBefore(box, pre); box.appendChild(pre);
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "copy-code"; b.textContent = "Copy";
+  b.setAttribute("aria-label", "Copy this code");
+  b.addEventListener("click", async () => {
+    const text = pre.innerText.replace(/\u00a0/g, " ").trim();
+    try { await navigator.clipboard.writeText(text); } catch { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch {} t.remove(); }
+    b.textContent = "Copied"; b.classList.add("is-done"); toast("Code copied");
+    clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = "Copy"; b.classList.remove("is-done"); }, 1600);
+  });
+  box.appendChild(b);
+});
+
+/* ---------- motion: GSAP choreography, loaded unless the visitor prefers reduced motion ---------- */
+if (!reduced()) import("./motion.js").then((m) => m.default()).catch((err) => { console.warn("Motion unavailable", err); document.documentElement.classList.remove("intro"); });
+else document.documentElement.classList.remove("intro");

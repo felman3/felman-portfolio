@@ -57,4 +57,7 @@ export default async function (root) {
   insp.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) { sel = null; select(b.dataset.go); } });
   clearBtn.addEventListener("click", () => select(sel));
   root.addEventListener("keydown", (e) => { if (e.key === "Escape" && sel) select(sel); });
+  /* the hero's 3D schema asks for a table by name */
+  root.addEventListener("erd:select", (e) => { const n = e.detail; if (!nodes.has(n)) return; if (sel !== n) { sel = null; select(n); } });
+  root.dataset.ready = "1"; root.dispatchEvent(new Event("erd:ready"));
 }

@@ -11,10 +11,10 @@ It is a static site. Everything a visitor needs is in `site/`, ready to deploy. 
 | `site/` | The built site: `index.html`, `assets/`, `vercel.json`, `404.html`, `robots.txt`, `sitemap.xml`, the résumé PDF. Deploy this folder. |
 | `src/tpl/index.html.j2` | The page, as a Jinja template. All copy lives here or in `tools/content.py`. |
 | `src/css/site.css` | One stylesheet: tokens, layout, components. |
-| `src/js/` | `main.js` (navigation, reveals, tabs, dialog, skills, lazy loading) and one module per interactive piece: `erd.js`, `map.js`, `charts.js` + `charts-core.js`, `riders.js`, `flow.js`, `arch.js`, `github.js`, `hero3d.js` (three.js). |
+| `src/js/` | `main.js` (navigation, reveals, tabs, dialog, skills, lazy loading) and one module per interactive piece: `erd.js`, `map.js`, `charts.js` + `charts-core.js`, `riders.js`, `flow.js`, `arch.js`, `github.js`, `schema3d.js` (the hero's 3D schema, three.js) and `motion.js` (GSAP, ScrollTrigger and SplitText choreography). |
 | `src/static/` | Copied into `site/` as is: fonts, images, certificates, résumé, favicon, share image. |
 | `data/` | Facts the page is built from: ER-diagram layouts, the destinations map, LayRate production data, a GitHub snapshot, image sizes. |
-| `tools/` | `build.py` builds `site/`; `render-charts.mjs` draws the charts; `assets.py`, `fonts.py`, `erd.py`, `poster.py`, `og.py` regenerate images, fonts, diagram layouts, the hero poster and the share image; `serve.py`, `qa.py`, `interact.py` are for local testing. |
+| `tools/` | `build.py` builds `site/`; `render-charts.mjs` draws the charts; `assets.py`, `fonts.py`, `erd.py`, `poster3d.py`, `og.py` regenerate images, fonts, diagram layouts, the hero's still image and the share image; `serve.py`, `qa.py`, `interact.py` are for local testing. |
 
 ## Build
 
