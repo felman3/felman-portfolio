@@ -817,7 +817,8 @@ details.more summary:hover{color:var(--text)}
 /* ===================== creative layer (December 2026) ===================== */
 /* intro: only [data-intro] waits for motion.js; a failsafe shows it after 3 s whatever happens */
 @keyframes intro-safe{to{visibility:visible}}
-.intro [data-intro]{visibility:hidden;animation:intro-safe 0s 3s forwards}
+/* wide screens only: on phones the hero paints at once (it is the LCP), and motion.js skips the intro */
+@media (min-width:981px){.intro [data-intro]{visibility:hidden;animation:intro-safe 0s 3s forwards}}
 .hero-fig[data-intro]{transition:none}
 /* SplitText masks: room for descenders and italic overhang */
 .sl-mask,.sc-mask,.sw-mask{padding:0 .08em .1em 0;margin:0 -.08em -.1em 0}

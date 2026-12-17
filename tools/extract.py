@@ -36,7 +36,7 @@ def schema(path, name):
     print(name, len(tables), "tables", nfk, "fks", len(trig), "triggers")
     return {"tables": list(tables.values()), "triggers": trig, "fkCount": nfk}
 
-doon = schema("/mnt/user-data/uploads/u700131888_doon_db.sql", "doon")
+doon = schema("/path/to/doon_db_export.sql", "doon")
 lay = schema("/mnt/user-data/uploads/layrate__1_.sql", "layrate")
 rid = schema("/mnt/user-data/uploads/loyalty_db__49_.sql", "riders")
 # Doon groups exactly as the old page grouped them

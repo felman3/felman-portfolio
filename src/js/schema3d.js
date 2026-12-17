@@ -191,8 +191,11 @@ export function mount(host, { onPick } = {}) {
     hubTags.forEach(({ n, el }) => { el.style.opacity = hovered ? (hovered === n ? 0 : hovered.nb.has(n.i) ? 1 : 0.2) : 1; proj(n.m, el, -18); });
     if (hovered) proj(hovered.m, label, -20);
   };
+  /* phones: 30 frames a second is plenty for slow travelling lights and halves the GPU work */
+  const minGap = mobile ? 1000 / 31 : 0;
   const frame = (now) => {
     raf = 0;
+    if (minGap && last && now - last < minGap) { raf = requestAnimationFrame(frame); return; }
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now;
     size(); yaw.step(dt); pitch.step(dt);
     if (!calm) { t += dt; placePulses(t); }

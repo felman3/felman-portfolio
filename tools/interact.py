@@ -8,7 +8,7 @@ import os; os.makedirs(OUT, exist_ok=True)
 GL = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--enable-webgl"]
 res, errs = {}, []
 with sync_playwright() as p:
-    b = p.chromium.launch(channel="chrome", args=GL)
+    b = p.chromium.launch(args=GL)
     pg = b.new_page(viewport={"width": 1440, "height": 900})
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "insights" not in m.text and "jogruber" not in m.text and "ERR_TUNNEL" not in m.text and "404" not in m.text else None)

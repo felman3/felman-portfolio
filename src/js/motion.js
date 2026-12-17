@@ -163,7 +163,7 @@ function kickers() {
 export default async function motion() {
   try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]); } catch {}
   const mm = gsap.matchMedia();
-  heroIntro();
+  if (matchMedia("(min-width: 981px)").matches) heroIntro(); else document.documentElement.classList.remove("intro");
   headings();
   kickers();
   heroScroll();

@@ -196,7 +196,17 @@ lazy("#gh", () => import("./github.js"));
 
 /* ---------- the hero's 3D schema: any screen with WebGL 2, unless the visitor saves data; the poster covers the rest ---------- */
 const host = $("#hero-obj");
-const canGL = () => { try { const c = document.createElement("canvas"); return !!c.getContext("webgl2"); } catch { return false; } };
+/* WebGL 2 with a real GPU. Software renderers (SwiftShader, llvmpipe) run the scene on the CPU and would block the page,
+   so those visitors keep the still image, which is the same scene. */
+const canGL = () => {
+  try {
+    const c = document.createElement("canvas"), gl = c.getContext("webgl2"); if (!gl) return false;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const name = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /[?&]force3d\b/.test(location.search) || !/swiftshader|llvmpipe|software|basic render/i.test(name); // ?force3d: local testing only
+  } catch { return false; }
+};
 const pickTable = (name) => {
   const erd = $('.erd[data-erd="doon"]'), sec = $("#doon-db"); if (!erd || !sec) return;
   sec.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
@@ -208,8 +218,17 @@ if (host && !navigator.connection?.saveData && canGL()) {
     const api = m.mount(host, { onPick: pickTable });
     if (api) { host._s3 = api; host.dispatchEvent(new Event("s3:ready")); }
   }).catch((err) => console.warn("3D view unavailable", err));
-  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
-  if (document.readyState === "complete") idle(start, { timeout: 1800 }); else addEventListener("load", () => idle(start, { timeout: 1800 }), { once: true });
+  /* the still image is the first paint; the live scene starts on the visitor's first sign of intent (pointer, touch,
+     key, scroll), after load, so it never competes with the page for the first seconds */
+  const EV = ["pointermove", "pointerdown", "touchstart", "keydown", "wheel", "scroll"];
+  let started = false;
+  const go = () => {
+    if (started) return; started = true; EV.forEach((e) => removeEventListener(e, go));
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+    const run = () => idle(start, { timeout: 1200 });
+    if (document.readyState === "complete") run(); else addEventListener("load", run, { once: true });
+  };
+  EV.forEach((e) => addEventListener(e, go, { passive: true }));
 }
 
 /* ---------- "hiring for a role?": dims the skills that don't fit and points to the most relevant project ---------- */
@@ -246,5 +265,30 @@ $$("pre").forEach((pre) => {
 });
 
 /* ---------- motion: GSAP choreography, loaded unless the visitor prefers reduced motion ---------- */
-if (!reduced()) import("./motion.js").then((m) => m.default()).catch((err) => { console.warn("Motion unavailable", err); document.documentElement.classList.remove("intro"); });
+const loadMotion = () => import("./motion.js").then((m) => m.default()).catch((err) => { console.warn("Motion unavailable", err); document.documentElement.classList.remove("intro"); });
+/* wide screens need it now (the hero intro waits for it); phones get it once the page has loaded and gone quiet */
+if (!reduced()) {
+  if (matchMedia("(min-width: 981px)").matches) loadMotion();
+  else {
+    /* below the fold everything is scroll-driven, so it only needs to exist once the visitor starts to scroll or touch */
+    const EVM = ["scroll", "touchstart", "pointerdown", "keydown", "wheel"]; let on = false;
+    const goM = () => { if (on) return; on = true; EVM.forEach((e) => removeEventListener(e, goM)); loadMotion(); };
+    EVM.forEach((e) => addEventListener(e, goM, { passive: true }));
+  }
+}
 else document.documentElement.classList.remove("intro");
+
+/* ---------- in-page links land where they should, even if something above changed height mid-scroll
+   (lazy modules rendering, the pinned reel's spacer); one correction once the scroll settles ---------- */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+  const id = a.getAttribute("href").slice(1), t = id && document.getElementById(id); if (!t) return;
+  let done = false;
+  const check = () => {
+    if (done) return; done = true; removeEventListener("scrollend", check);
+    const want = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 80;
+    if (Math.abs(t.getBoundingClientRect().top - want) > 40) t.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+  };
+  if ("onscrollend" in window) addEventListener("scrollend", check, { once: true });
+  setTimeout(check, 1600);
+});
