@@ -12,6 +12,9 @@ import { SplitText } from "gsap/SplitText";
 import { $, $$ } from "./util.js";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+/* Time, not frames: if the browser throttles frames (a busy GPU, a window in the background), animations finish
+   on schedule instead of stretching out, so the hero is never left half-revealed. */
+gsap.ticker.lagSmoothing(0);
 
 const EASE = "expo.out", EASE_IO = "power3.inOut";
 
@@ -44,6 +47,8 @@ function heroIntro() {
     .from($(".hero-fig", root), { autoAlpha: 0, scale: 0.94, duration: 1.8, ease: "power2.out" }, 0.15)
     .from($$(".facts > div", root), { autoAlpha: 0, y: 18, duration: 0.9, stagger: 0.07 }, 0.95)
     .add(() => $$(".facts dd", root).forEach((dd, i) => countUp(dd, i * 0.08)), 1.0);
+  /* hard stop: whatever happens, the hero is complete 3.2 s after the intro starts */
+  setTimeout(() => { if (tl.progress() < 1) tl.progress(1); }, 3200);
   return tl;
 }
 
