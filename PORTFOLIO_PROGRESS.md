@@ -1,54 +1,95 @@
-# Portfolio transformation — progress report
+# Portfolio transformation — final report (production-readiness audit)
 
-Last updated: 2026-12-17. Branch: `creative-redesign` (backup of the starting point: `backup/pre-creative-2026-12-17`, same commit as `main`, dd92574).
-**Not deployed. Not pushed.** Production (felman-portfolio.vercel.app) is unchanged until Felman approves.
+Updated: 2026-12-17, 23:50 PHT. Branch `creative-redesign` (2 commits on top of `main` dd92574).
+**Not pushed, not merged, not deployed.** felman-portfolio.vercel.app still serves dd92574.
 
-## Done
-### Skills and project notes
-- Installed the official GSAP skills (MIT) into `.claude/skills/gsap-*` from github.com/greensock/gsap-skills.
-- Wrote `.claude/skills/creative-3d/SKILL.md` (three.js architecture, lighting, interaction, scroll, particles, disposal, fallbacks, checklist).
-- Wrote `CLAUDE.md` (architecture, design direction, motion conventions, standards, performance budget, QA workflow).
-- Decision: no React Three Fiber. The site is a fast static page; the same patterns are used in vanilla three.js.
+## Audit results
 
-### Packages
-- Added `gsap@3.15` (ScrollTrigger, SplitText — free since 3.13). three.js 0.170 was already there.
+| # | Check | Result |
+|---|---|---|
+| 1 | Riders' Choice tiers vs. source | ✅ The project's SQL export (`loyalty_db` dump, `INSERT INTO tiers`) has exactly 8 rows: bronze 0 pts ×1.00, silver 501 ×1.05, gold 1001 ×1.10, platinum 3001 ×1.15, diamond 5001 ×1.20, ascendant 8001 ×1.25, immortal 10001 ×1.30, radiant 15001 ×1.35. `data/riders_schema.json` and the page match. The same dump confirms 23 tables, 13 foreign keys, 5 triggers. |
+| 2 | Résumé PDF | ✅ Rebuilt (`tools/resume/build_site_resume.py`, same Lato layout, 1 page). Added "Available for a 500-hour OJT from February 2027". Served with 200 `application/pdf`; all 4 résumé links point to it with `download`. Privacy change: the street address and barangay were replaced with "Lian, Batangas, Philippines". |
+| 3 | Share image | ✅ `og.jpg`/`og.png` regenerated from `tools/og.html`: new 3D schema still, February 2027, same fonts. `tools/og.py` now renders it without the old template. |
+| 4 | Deleted B-tree files | ✅ No references left in `src/`, `tools/`, `site/`, docs (the only "btree" match is the word "subtree" in code). Old `hero-index-*.webp` removed from `src/static` and `site/` (they were also stale in `site/`). Nothing imports `hero3d.js`, `poster-entry.js` or `tools/poster.py`. |
+| 5 | Lighthouse | ✅ See the next section. |
+| 6 | Three.js / GSAP performance | ✅ See "Performance review". |
+| 7 | Links, buttons, layouts | ✅ See "Functional tests". |
+| 8 | Secrets and sensitive data | ✅ No API keys, tokens, passwords, private keys, DB credentials or `.env` files in the repo or in `site/`. Schema JSON files contain table/column names only, no rows. Fixed: `tools/extract.py` had the Hostinger database file name (an account prefix) in a path; replaced with a placeholder. The only email on the page is Felman's own. |
+| 9 | Backup | ✅ `backup/pre-creative-2026-12-17` = dd92574 = `main` = `origin/main` = the commit production was built from. Checked out in a separate worktree: complete `site/` with the old hero and bundle. Restore: `git checkout main` (or the backup branch) and redeploy `site/`. |
+| 10 | Final build and tests | ✅ `python3 tools/build.py` OK; `tools/qa.py` at 8 widths + reduced motion + no WebGL; `tools/interact.py` (all existing interactions); new audit script for the new features. No page errors. |
 
-### Hero
-- New 3D centrepiece `src/js/schema3d.js`: Doon's **real** schema — 26 tables as slabs sized by column count, 35 real foreign keys as rods, the three hubs (users, provinces, destinations) larger and labelled, lights travelling along each FK toward the referenced table, fog, floor grid, dust.
-- Hover a table → its keys and neighbours light up and a label shows its name, column count and FK count. Click → scrolls to the ER diagram and selects the same table (new `erd:select` event in `erd.js`).
-- Camera leans toward the pointer (springs); the camera pushes in as the hero scrolls away.
-- Works on mobile too now (WebGL 2, not saveData). Still image rendered from the same scene (`tools/poster3d.py` → `hero-schema-760/1400.webp`) shows first and covers no-WebGL. Old B-tree scene (`hero3d.js`, `poster-entry.js`, `tools/poster.py`, `hero-index-*.webp`) removed.
-- Intro choreography (`motion.js`): kicker, name by character from line masks, statement word by word, rest staggered, 3D fades/scales in, facts count up.
+## Lighthouse (local, Lighthouse 12, headless Chromium)
 
-### Motion (`src/js/motion.js`, GSAP)
-- Section headings rise line by line (SplitText masks); project titles by character with the "Project 0n" label wiping in.
-- Hero copy drifts and fades as it scrolls away.
-- Project reel: new "Three projects" cards (Doon, LayRate, Riders' Choice) — pinned horizontal scroll on ≥981px with slight image counter-movement; stacked with a fade-up below. Keyboard focus scrolls to the right card.
-- ER diagrams draw their foreign keys on first view; LayRate pipeline stages stagger in; section labels slide in.
-- Magnetic primary buttons (mouse only). One sliding nav indicator.
-- All inside `gsap.matchMedia()`; reduced motion → motion.js not loaded.
+| | Performance | Accessibility | Best Practices | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| Before (live site, earlier) — mobile | 99 | 100 | 96 | 100 | | | |
+| First run of the redesign — mobile | 56 | 100 | 96 | 100 | 4.2 s | 3,060 ms | 0.003 |
+| First run of the redesign — desktop | 68 | 100 | 96 | 100 | 0.6 s | 12,160 ms | 0.015 |
+| **Final — mobile** (2 runs) | **98 / 98** | **100** | **100** | **100** | 2.1 s | 0–10 ms | 0 |
+| **Final — desktop** | **100** | **100** | **100** | **100** | 0.6 s | 30 ms | 0.001 |
 
-### Functionality
-- "Hiring for a role?" filter in Skills (Backend, Database/data engineering, Data or business analyst, Web/full-stack): dims skills that don't fit and links to the best evidence.
-- Copy button on every code block (SQL, trigger source, PHP snippets).
-- OJT start changed from January to **February 2027** everywhere on the page (Felman's correction, 15 Dec).
-- Riders' Choice card shows the 8 real tiers from the project's `tiers` table (bronze → radiant), not a shortened list.
+Best Practices is 100 with the Vercel Analytics script present (stubbed locally, because `/_vercel/insights/script.js` only exists on Vercel). Without the stub it reads 96 for that 404 alone, the same as before.
 
-## Tested (local, Playwright + SwiftShader WebGL)
-- Builds; CSP passes (no violations); no page errors. Only console noise: `/_vercel/insights` 404 (exists only on Vercel) and the GitHub calendar API (blocked in this sandbox).
-- Screens checked by eye: hero at 1440 and 390, hover label, pinned reel at 4 scroll positions, Doon ER diagram, role filter, reduced motion, no-WebGL poster.
-- No horizontal overflow at 390 and 1440. Overflow/tiny-text probe at 320, 375, 768, 1024, 1280, 1920: see the QA section below.
+Fixes that got there:
+- **3D starts on intent**: the still image paints first; the live scene loads only after the visitor moves the pointer, touches, scrolls or presses a key.
+- **No 3D on software GPUs** (SwiftShader, llvmpipe): those devices keep the still, which is the same scene. `?force3d` overrides this for local testing.
+- **Phones**: the hero is no longer hidden for an intro (it was the LCP element, delayed 2.4 s); GSAP loads on the first scroll or touch.
+- **Brand link**: its accessible name now contains its visible text (axe "label-content-name-mismatch").
 
-## Not verified
-- Real GPUs and real phones (only SwiftShader in headless Chrome); frame rate on low-end devices.
-- Lighthouse after the change (before: mobile 99/100/96/100).
-- Safari.
+## Performance review
+- **3D**: DPR ≤ 1.75 (≤ 1.5 on touch); 30 fps cap on phones; renders only while the hero is on screen and the tab is visible; 26 meshes, 35 tubes, two point clouds, no post-processing; every geometry, material and texture is tracked and disposed in `destroy()`.
+- **GSAP**: transforms and opacity only. Breakpoint work is in `gsap.matchMedia()`, which reverts it. SplitText is reverted after each reveal, so text gets its kerning back and no extra DOM stays. One debounced `ScrollTrigger.refresh()` after layout changes.
+- **Lazy loading**: three.js and GSAP are separate chunks; ER diagrams, map, charts and GitHub still load near the viewport.
+- **Reduced motion**: GSAP never loads; the 3D shows a still frame; pointer highlights still work; content is visible immediately.
+- **Fallback**: no WebGL 2, saveData or a failure in `build()` → the WebP still stays, with real alt text.
 
-## Known issues / follow-ups
-- The résumé PDF and the share image (`og.jpg`) still say what they said before (the PDF may still say January 2027; the share image shows the old B-tree). Regenerate when approved.
-- `package.json` scripts still have no test/lint commands (none existed).
+## Functional tests (Playwright)
+- **Nav**: all 5 links land on their sections. A bug was found and fixed: `#skills` landed 1,406 px short because content above it changed height mid-scroll. A post-scroll correction now lands every link (checked: skills, contact, doon, riders → 80 px).
+- **Project reel**: all 3 cards go to their case studies. Keyboard focus on an off-screen card scrolls it into view.
+- **Role filter**: Backend → 9 skills → `#doon-architecture`; Data engineering → 7 → `#doon-db`; Analyst → 8 → `#layrate-data`; Web → 12 → `#doon-screens`; Everything → all 26. All targets exist.
+- **Copy**: 5 code-copy buttons; the SQL copy puts the query on the clipboard and shows "Copied". The email copy button copies felmaneleponga0030@gmail.com. Both `mailto:` links are present.
+- **3D**: not mounted before intent; mounted after (desktop with pointer, phone with tap); hovering a table shows its label; clicking it opens the same table in the ER diagram; not mounted on software GL.
+- **Existing interactions** (`tools/interact.py`): architecture diagram, ERD select/jump, SQL tabs, map, LayRate charts and tooltips, Riders' trigger demo, skills evidence, certificate dialog, gallery, tabs, mobile menu — all pass, 0 errors.
+- **Same-site files**: résumé PDF and assets return 200. All 10 in-page anchors have targets.
+- **Layout** (`tools/qa.py`): 320, 375, 390, 768, 1024, 1280, 1440, 1920, plus reduced motion and no WebGL at 390 and 1440. Zero horizontal overflow, zero text under 11 px, zero console errors other than the two sandbox-only items below.
 
-## Next steps
-1. Felman reviews screenshots; on approval: commit, push the branch, merge to `main`, deploy with the pinned-SHA flow (update `vercel.json` SHA + sha256) or connect the repo in Vercel (root `site`).
-2. Regenerate `og.jpg` with the new hero still.
-3. Optional: LayRate chart line draw-on, actual-vs-predicted toggle animation, Riders' tier ladder tied to the existing trigger demo.
+## Remaining limitations (honest list)
+- **Tested only in headless Chromium with software WebGL.** Not tested on real phones, real GPUs, Safari or Firefox. Frame rate on low-end phones is unmeasured.
+- **Lighthouse ran on a local server**, not on Vercel; production numbers can differ a little.
+- **External links not re-checked from here**: the sandbox blocks most of github.com, LinkedIn and Certiport. doon-app.com responded and github.com/felman3/doon-app2 is reachable. These links are unchanged from the live site.
+- **GitHub calendar** couldn't load live data in the sandbox (API host blocked); it fell back to its snapshot, as designed.
+- **Résumé content, for Felman to confirm**:
+  - "54 of 54 automated tests passed" adds the 24/24 and 30/30 runs but leaves out the later run (11 passed, 10 failed) that the portfolio shows.
+  - riderschoice.mllsys.com wasn't checked.
+  - The phone number is still on the public PDF.
+- **Already public in git history and on the live site**: the old résumé with the street address, and the old extract path. Removing them from history would need a force-push; it isn't done.
+- **Backup branch is local only.** `origin/main` holds the same commit, so the restore point also exists on GitHub.
+
+## Files changed (dd92574 → creative-redesign)
+Added
+- `CLAUDE.md`, `PORTFOLIO_PROGRESS.md`
+- `.claude/skills/creative-3d/SKILL.md`
+- `.claude/skills/gsap-{core,timeline,scrolltrigger,plugins,utils,performance,react,frameworks}/SKILL.md`, `.claude/skills/llms.txt`, `.claude/skills/GSAP-SKILLS-LICENSE`
+- `src/js/schema3d.js`, `src/js/motion.js`, `src/js/poster3d-entry.js`
+- `src/static/assets/img/hero-schema-{760,1400}.webp`
+- `tools/poster3d.py`, `tools/og.html`
+- `tools/resume/build_site_resume.py`, `tools/resume/Lato-{Regular,Bold}.woff`
+
+Modified
+- `README.md`, `package.json`, `package-lock.json` (gsap 3.15)
+- `src/tpl/index.html.j2`, `src/css/site.css`, `src/js/main.js`, `src/js/erd.js`
+- `src/static/Felman-Eleponga-Resume.pdf`, `src/static/assets/og.{jpg,png}`
+- `tools/og.py`, `tools/extract.py`, `tools/interact.py`
+
+Deleted
+- `src/js/hero3d.js`, `src/js/poster-entry.js`, `tools/poster.py`
+- `src/static/assets/img/hero-index-{700,1100}.webp`
+
+Built output (`site/`)
+- `index.html`, `vercel.json` (new CSP hash), the résumé, `og.*`, the hero images, and rebuilt hashed bundles in `assets/build/`.
+
+## Deploy plan (waiting for approval)
+1. Push `creative-redesign` and the backup branch to GitHub; merge into `main`.
+2. Deploy `site/` to the `felman-portfolio` Vercel project with the same pinned-SHA flow (update the SHA and the index.html sha256 in the deploy config).
+3. Smoke-test production: hero, 3D on a real device, résumé download, share preview (LinkedIn Post Inspector), Lighthouse on the live URL.
+4. Roll back if needed: redeploy dd92574 (the current production commit).
