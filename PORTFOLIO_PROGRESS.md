@@ -1,7 +1,25 @@
-# Portfolio transformation — final report (production-readiness audit)
+# Portfolio transformation — final report
 
-Updated: 2026-12-17, 23:50 PHT. Branch `creative-redesign` (2 commits on top of `main` dd92574).
-**Not pushed, not merged, not deployed.** felman-portfolio.vercel.app still serves dd92574.
+Updated: 2026-12-18, 00:40 PHT.
+**Deployed.** felman-portfolio.vercel.app serves commit d2d3b10 (deployment dpl_AiowvbK2MuL9qJwfjdRJPCjng6tw), built from `main`.
+`creative-redesign` and `main` are on GitHub at the same commit; `backup/pre-creative-2026-12-17` (dd92574, the previous production) is on GitHub too, untouched.
+
+## Final changes before deploy (Dec 18)
+- Résumé: phone number removed (email is the only contact); street address removed; LayRate tests stated run by run:
+  24/24 Playwright + Python (Sep 16), 30/30 Postman API cases, and a later Playwright re-run after code and data changes that passed 11 of 21. The old combined "54 of 54" claim is gone.
+- Share image URL versioned (`og.jpg?v=20261218`) so social sites fetch the new one; `og:image:type` and a new alt added.
+- Hero intro uses `gsap.ticker.lagSmoothing(0)` plus a 3.2 s hard stop, so it completes on time even when a browser throttles frames (seen in the first live check).
+
+## Live verification (Dec 18)
+- Deployment READY and aliased to felman-portfolio.vercel.app; the build checked `index.html` against its sha256 before publishing.
+- Live page serves `main-7O2YWYL7.js`, says "February 2027", and its og:image/twitter:image point to `https://felman-portfolio.vercel.app/assets/og.jpg?v=20261218` (200, image/jpeg).
+- Résumé: `/Felman-Eleponga-Resume.pdf` returns 200 `application/pdf`, 20,651 bytes, ETag `8acee79d…` = MD5 of the new file (no phone, no street address). All 4 résumé links on the page point to that one path; there is no other résumé file on the site.
+- Old B-tree image `/assets/img/hero-index-1100.webp` now returns 404.
+- In Felman's Chrome (AMD GPU, 1920 wide): the 3D scene goes live on pointer movement, motion loads, and the hero completes within 4 s.
+- Phones: checked on the local build (identical files, hash-verified) at 320–390 px, with touch-start loading the 3D and GSAP. Not checked on a physical phone.
+
+## Still public elsewhere (not fixed; needs a decision)
+- The old résumé (phone number and full address) remains in GitHub history (commits 804b955 and dd92574, also the backup branch) and in old immutable Vercel deployment URLs (e.g. felman-portfolio-8c6uz0nio-fireball9.vercel.app). Removing it needs a history rewrite with a force-push, which would also change the backup branch, and deletion of old deployments. Both are destructive, so neither was done.
 
 ## Audit results
 
