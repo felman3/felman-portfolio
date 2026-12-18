@@ -30,9 +30,9 @@ li{margin:0 0 1.2pt;padding-left:1pt}
 .certs p{margin:0 0 1.2pt}
 """
 S = '<span class="sep">|</span>'
-# Public copy: email is the only contact method (no phone number, no street address)
-CONTACT = (f'Email: <a href="mailto:felmaneleponga0030@gmail.com">felmaneleponga0030@gmail.com</a>{S}GitHub: <a href="https://github.com/felman3">github.com/felman3</a><br>'
-           f'Location: Lian, Batangas, Philippines{S}Portfolio: <a href="https://felman-portfolio.vercel.app">felman-portfolio.vercel.app</a>')
+# Public copy: email is the only contact method (no phone number, no street address, no GitHub/portfolio links)
+CONTACT = (f'Email: <a href="mailto:felmaneleponga0030@gmail.com">felmaneleponga0030@gmail.com</a>{S}'
+           f'Location: Lian, Batangas, Philippines')
 SUMMARY = ("Information Technology student majoring in Business Analytics who builds database-driven web applications. Built Doon, a live tourism platform "
            "for CALABARZON, end to end: a 26-table MySQL database, a back end first written in plain PHP and now running on Laravel 12 with a React front end, "
            "and a Gemini-powered travel assistant. Passed the PhilNITS IT Passport exam; Certiport-certified in Databases and Data Analytics. Seeking an "
