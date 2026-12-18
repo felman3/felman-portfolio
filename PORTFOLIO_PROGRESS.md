@@ -111,3 +111,38 @@ Built output (`site/`)
 2. Deploy `site/` to the `felman-portfolio` Vercel project with the same pinned-SHA flow (update the SHA and the index.html sha256 in the deploy config).
 3. Smoke-test production: hero, 3D on a real device, résumé download, share preview (LinkedIn Post Inspector), Lighthouse on the live URL.
 4. Roll back if needed: redeploy dd92574 (the current production commit).
+
+## Privacy cleanup (Dec 18, 2026) — old résumé removed from Git history and Vercel
+
+**What was exposed:** two older résumé PDFs (one with phone number and full street address, one with phone number) and one version of `tools/resume/build_site_resume.py` that contained the phone number.
+
+### Git history rewrite
+- Recovery reference made first: a full `git bundle` of every ref before the rewrite, kept **only in the private workspace** (`/home/claude/recovery/felman-portfolio-pre-rewrite-2026-12-18.bundle`). Never pushed or published; it contains the old personal data. To restore if needed: `git clone <bundle> restore && cd restore && git push --force origin main creative-redesign backup/pre-creative-2026-12-17` (restores the pre-rewrite history; only if the rewrite had failed).
+- Tool: `git filter-repo` (blob callback). The three exposed blobs were replaced in every commit with the safe current versions (the current résumé PDF and the current build script). Nothing else in any commit changed; each rewritten commit differs from its original only in `site/Felman-Eleponga-Resume.pdf`, `src/static/Felman-Eleponga-Resume.pdf` and (two commits) `tools/resume/build_site_resume.py`.
+- Scan after rewrite: all 237 blobs in all branches checked (PDF text extracted); no phone number, street or barangay found. No tags existed.
+- Force-pushed with lease to GitHub:
+
+| Branch | Before | After |
+|---|---|---|
+| main | e20bc87 | 56b3f66 |
+| creative-redesign | e20bc87 | 56b3f66 |
+| backup/pre-creative-2026-12-17 | dd92574 | f1bfead |
+
+  Old → new commits: 804b955→c5d316b, dd92574→f1bfead, 77c3a73→5dc85c1, f160c8a→2724581, 43e2b85→f1b3c77, e1281b3→858a9e3, d2d3b10→072d224, e20bc87→56b3f66. Commit SHAs mentioned earlier in this report refer to the old history.
+- Usability: all three branches check out; `tools/build.py` builds main/creative-redesign and the backup branch; each branch's committed `site/` is complete and carries the safe résumé.
+
+### Vercel
+- Audited all 44 deployments of `felman-portfolio` (and the 6 other projects: no PDFs). Text files in all deployments scanned: none contained the phone number or address. Only résumé PDFs were affected.
+- **Deleted 25 deployments** that served an outdated résumé (23 uploads containing an old PDF, plus 2 that pulled the pre-cleanup commit):
+  dpl_3PTNPaoWrzKXyaLbSsc617RMkdZ9, dpl_8GyPhEABTcLxRrgT2QxNMb23Q8ui, dpl_HtM3cmrBEK6ULSkcf9pfJHFC1SiJ, dpl_HdPDSzMwMsU9CUcPKyPKsyEXByEQ, dpl_AMxHPPmZvTxSM4zv1AF4Se1SRtzq, dpl_CekRpKxhidEyoDLEWVM35Z3LCsBV, dpl_6DpfhunjA2rLwrUx3z6N94AHWFV3, dpl_EDjQg3WbaEpGB7gKuwmjj99hfoDf, dpl_7gVVYuzFrDXzLTZGLpXFXvLkxLvY, dpl_FBcN9cdT7NkkJyRLeFPZ3KhCZqYZ, dpl_DCVuHx2HCBPqFu6s9rxamFUzbirb, dpl_ELZP32wFLwnofq3wcDeRBZX5DkJW, dpl_BLK47ieNHX1mVZzuwJhf1hzVkWez, dpl_5RD8uunPSPM2wyjU1cmb11wpbSFc, dpl_67kJ8xo1uiQhjKLQMp5fjozV597T, dpl_EQT4K5UbhAEFeMCSaDJX84fjxK5E, dpl_FKyNPskm4wiBiEpECADJ23AMQHsq, dpl_CXezKSvByJfgfqXCDMZQusP1StWa, dpl_xgEDvLpDjn8YcCDPV5jyRhxcX47Y, dpl_2HjE5PYb9D4pFA4YgvnHxmTG816s, dpl_2LYHW6Bbvgm67shHYUjE4jAMFDXZ, dpl_jTkwWQRoTDt8xjMA2VCpuwfPdjqk, dpl_31PykntxPGmteudp5YfWhyZ3QMmX, dpl_4rRehHpPRgeDh4CJqDnr9KuFsofJ, dpl_HPLYGuxhVPLUYWfTfPEJs4bUgRD8.
+- **Kept:** production dpl_AiowvbK2MuL9qJwfjdRJPCjng6tw (felman-portfolio.vercel.app), dpl_7e7hF9HtpbxfNYYrasBbz3s6j2yg (already had the safe résumé; a rollback option), and 17 small partial deployments with no résumé and no personal data. 19 remain.
+- Note: the project has Vercel Authentication on all deployment URLs except the production domain, so the deleted ones were visible only to signed-in team members; they are now gone entirely.
+
+### Verification
+- All 25 deleted IDs return 404 from the Vercel API; old URLs (e.g. felman-portfolio-8c6uz0nio…/Felman-Eleponga-Resume.pdf, felman-portfolio-mrql4lom5…/Felman-Eleponga-Resume.pdf) show `404 DEPLOYMENT_NOT_FOUND`.
+- felman-portfolio.vercel.app still serves the production deployment; `/Felman-Eleponga-Resume.pdf` → 200 `application/pdf`, 20,651 bytes, SHA-1 c7c9aec0… (the safe résumé); 4 links on the page point to it.
+
+### Remaining copies (outside this cleanup's reach)
+- **GitHub caches unreferenced commits.** The old commit SHAs (listed above) can still be fetched or viewed directly by SHA until GitHub garbage-collects them; checked: 804b955 was still fetchable right after the push. Only GitHub Support can purge them (github.com/contact → "Remove sensitive data"; give the repo and the old SHAs). No forks exist (forks_count 0); anyone who cloned before today still has a copy.
+- The production deployment's build script pins old commit d2d3b10 (now unreferenced). Its built output is unaffected. Future deploys must pin the new SHA (072d224 or later).
+- Private copies: the recovery bundle in the workspace (temporary; deleted when the workspace is), and résumé PDFs in Felman's private chat files used for job applications.
